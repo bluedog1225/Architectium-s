@@ -226,7 +226,7 @@
             border: 1px solid var(--border-color);
         }
 
-        /* ----- DIVISIONS SECTION ----- */
+        /* ----- DIVISIONS & CARE SECTION ----- */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -260,9 +260,39 @@
             line-height: 1.7;
         }
 
-        /* 비밀 해제 전용 카드 스타일 (어두운 톤으로 강조) */
+        /* ----- 보육 과정 텍스트 스타일 변환 ----- */
+        .public-text {
+            transition: all 0.4s ease;
+        }
+
+        /* 비밀번호 해제 후 공개용 글에 그어지는 취소선 스타일 */
+        .unlocked .public-text {
+            text-decoration: line-through;
+            color: #94a3b8;
+            opacity: 0.7;
+        }
+
+        /* 숨겨진 기밀 보육 문구 (기본: 숨김) */
+        .hidden-text {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+            color: #991b1b; /* 붉은 포인트 컬러로 암화화 해제 강조 */
+            font-weight: 500;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* 비밀번호 해제 상태일 때 등장 */
+        .unlocked .hidden-text {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* 비밀 해제 전용 카드 스타일 (영업 부서) */
         .card.secret-card {
-            display: none; /* 기본 상태는 숨김 */
+            display: none;
             background-color: #0b132b;
             color: #ffffff;
             border: 1px solid #1e293b;
@@ -345,7 +375,6 @@
             background-color: #134074;
         }
 
-        /* 통과 후 하단 안내 문구 박스 */
         .secret-content-msg {
             display: none;
             max-width: 600px;
@@ -400,7 +429,7 @@
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#divisions">Divisions</a></li>
-                <li><a href="#archive">Archive</a></li>
+                <li><a href="#process">Process</a></li>
                 <li><a href="#confidential">Confidential</a></li>
             </ul>
         </nav>
@@ -480,24 +509,27 @@
         </div>
     </section>
 
-    <!-- ARCHIVE SECTION -->
-    <section id="archive">
+    <!-- CARE PROCESS SECTION (기존 ARCHIVE에서 변경됨) -->
+    <section id="process">
         <div class="section-title">
-            <h2>ARCHIVE</h2>
-            <p>공개용 활동 및 기록</p>
+            <h2>보육 과정</h2>
+            <p>아키텍티움의 단계별 아동 케어 프로그램</p>
         </div>
-        <div class="grid-3">
+        <div class="grid-3" id="careGrid">
             <div class="card">
-                <h4>PROJECT A</h4>
-                <p>원석 발굴 및 맞춤 케어 시스템 정례 보고서.</p>
+                <h4>상담</h4>
+                <p class="public-text">아이들의 멘탈 케어 및 진로 계획에 대한 상담을 진행합니다.</p>
+                <p class="hidden-text">원석들의 멘탈 케어 및 연마 계획에 대한 상담을 진행하며 원석들의 가치에 대해서 새깁니다.</p>
             </div>
             <div class="card">
-                <h4>PROJECT B</h4>
-                <p>지역 네트워크 연계 세공 인프라 확장 현황.</p>
+                <h4>교육</h4>
+                <p class="public-text">아이들의 재능, 지식 수준에 맞춘 수업을 진행합니다. 다양한 수업이 준비되어 있으며 외부 강사와 함께 하는 수업 또한 준비되어 있습니다.</p>
+                <p class="hidden-text">원석들의 광택에 맞추어 연마를 진행합니다. 필요 시 개조와 같은 강제적인 수단 또한 동원합니다.</p>
             </div>
             <div class="card">
-                <h4>PROJECT C</h4>
-                <p>찬란한 빛을 발휘한 주요 성공 사례 및 아카이브.</p>
+                <h4>운동</h4>
+                <p class="public-text">아이들의 신체적 정신적인 건강을 유지하기 위해서 매주 일정 시간 이상 운동 시간을 진행합니다.</p>
+                <p class="hidden-text">원석들의 가치를 높이기 위해서 매주 일정 시간 이상 운동 시간을 진행하여 원석들의 형태를 성형하는 시간을 가집니다.</p>
             </div>
         </div>
     </section>
@@ -521,7 +553,7 @@
         <!-- 비밀번호가 맞춰지면 열렸음을 알리는 안내 메시지 -->
         <div class="secret-content-msg" id="secretMsg">
             [ RESTRICTED ACCESS GRANTED ]<br>
-            보안 인증 완료 : DIVISIONS 목록에 기밀 부서(영업)가 공개되었습니다.
+            보안 인증 완료 : DIVISIONS 기밀 부서 공개 및 보육 과정의 본래 지침이 해제되었습니다.
         </div>
     </div>
 
@@ -534,21 +566,26 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1234"; // <--- 원하는 비밀번호로 설정!
+            const correctPassword = "1234"; // <--- 원하는 비밀번호로 수정 가능합니다!
 
             if(password === correctPassword) {
                 const salesDiv = document.getElementById('salesDivision');
+                const careGrid = document.getElementById('careGrid');
                 const secretMsg = document.getElementById('secretMsg');
                 
                 document.getElementById('errorMsg').style.display = 'none';
                 
-                // 1. 숨겨진 '영업' 부서 카드를 나타나게 함
+                // 1. 숨겨진 '영업' 부서 공개
                 salesDiv.style.display = 'block';
-                // 2. 하단 메시지 표시
+                
+                // 2. 보육 과정 영역에 unlocked 클래스 추가 (취소선 및 숨겨진 문구 표시)
+                careGrid.classList.add('unlocked');
+                
+                // 3. 하단 안내 메시지 표시
                 secretMsg.style.display = 'block';
                 
-                // 3. 바로 DIVISIONS 위치로 스무스하게 스크롤 이동
-                salesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // 4. 보육 과정 위치로 스무스하게 스크롤 이동
+                careGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
             }
