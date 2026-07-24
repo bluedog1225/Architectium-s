@@ -235,7 +235,7 @@
 
         .card {
             border: 1px solid var(--border-color);
-            padding: 40px 30px;
+            padding: 35px 25px;
             background-color: #ffffff;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             border-radius: 4px;
@@ -247,18 +247,49 @@
         }
 
         .card h4 {
-            font-family: var(--font-title);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
             color: var(--accent-color);
+            font-weight: 600;
         }
 
         .card p {
             color: var(--text-sub);
             font-size: 0.9rem;
+            line-height: 1.7;
         }
 
-        /* ----- CONFIDENTIAL (BOTTOM PASSWORD AREA) ----- */
+        /* 비밀 해제 전용 카드 스타일 (어두운 톤으로 강조) */
+        .card.secret-card {
+            display: none; /* 기본 상태는 숨김 */
+            background-color: #0b132b;
+            color: #ffffff;
+            border: 1px solid #1e293b;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .card.secret-card h4 {
+            color: #64dfdf;
+        }
+
+        .card.secret-card p {
+            color: #d1d5db;
+        }
+
+        .secret-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            background-color: #ff4d4d;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-bottom: 8px;
+            font-family: var(--font-body);
+            letter-spacing: 1px;
+        }
+
+        /* ----- CONFIDENTIAL SECTION ----- */
         .confidential-section {
             border-top: 1px solid var(--border-color);
             background-color: #fafbfc;
@@ -314,24 +345,18 @@
             background-color: #134074;
         }
 
-        /* 숨겨진 기밀 정보 박스 (처음에는 display: none) */
-        .secret-content {
+        /* 통과 후 하단 안내 문구 박스 */
+        .secret-content-msg {
             display: none;
-            max-width: 800px;
-            margin: 40px auto 0 auto;
-            padding: 40px;
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+            padding: 20px;
             background-color: #0b132b;
-            color: #ffffff;
-            border-radius: 6px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 0.6s ease;
-        }
-
-        .secret-content h3 {
             color: #64dfdf;
-            margin-bottom: 15px;
-            font-family: var(--font-title);
-            letter-spacing: 1px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            animation: fadeIn 0.6s ease;
         }
 
         @keyframes fadeIn {
@@ -350,7 +375,11 @@
         }
 
         /* RESPONSIVE */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
             header { padding: 0 20px; }
             nav ul { gap: 15px; }
             section { padding: 80px 20px; }
@@ -413,20 +442,39 @@
         <div style="max-width: 1200px; margin: 0 auto;">
             <div class="section-title">
                 <h2>DIVISIONS</h2>
-                <p>주요 부서 및 역할</p>
+                <p>아키텍티움 주요 산하 부서</p>
             </div>
             <div class="grid-3">
                 <div class="card">
-                    <h4>01. DISCOVERY</h4>
-                    <p>도움이 필요한 원석을 발굴하고 잠재된 적성과 가능성을 정밀 탐색하는 부서입니다.</p>
+                    <h4>채광</h4>
+                    <p>아직 빛을 보지 못 한 광석을 찾아서 빛을 볼 수 있도록 보호하는 부서입니다.</p>
                 </div>
                 <div class="card">
-                    <h4>02. REFINING</h4>
-                    <p>전문적인 세공 과정을 거치듯 개개인에게 최적화된 맞춤형 성장 프로그램을 지원합니다.</p>
+                    <h4>구상</h4>
+                    <p>보호한 원석들을 확인하여 가장 이상적으로 연마할 수 있는 계획을 짜는 부서입니다.</p>
                 </div>
                 <div class="card">
-                    <h4>03. GUARDIAN</h4>
-                    <p>원석들이 본래의 빛을 가질 때까지 외부의 위험으로부터 안정적으로 보호하고 관리합니다.</p>
+                    <h4>연마</h4>
+                    <p>구상 부서에서 전달된 원석들을 성형 계획에 맞추어 교육 및 단련 과정을 거치게 하여 빛을 내는 부서입니다.</p>
+                </div>
+                <div class="card">
+                    <h4>광택</h4>
+                    <p>연마 과정에서 아이들에게 생기는 정신, 신체적인 문제를 미리 예방하여 원석의 연마를 돕는 부서입니다.</p>
+                </div>
+                <div class="card">
+                    <h4>연계</h4>
+                    <p>원석들이 제대로 된 연마 과정을 겪고 아름다운 보석으로 거듭날 수 있도록 외부의 인원을 초청하는 부서입니다.</p>
+                </div>
+                <div class="card">
+                    <h4>보안</h4>
+                    <p>세공소의 인원 및 원석들을 보호하기 위한 부서입니다.</p>
+                </div>
+
+                <!-- 비밀번호 입력 시 부서 목록 끝에 추가되는 기밀 부서 -->
+                <div class="card secret-card" id="salesDivision">
+                    <span class="secret-badge">RESTRICTED</span>
+                    <h4>영업</h4>
+                    <p>연마 과정을 거쳐 보석으로 거듭난 보석들을 알맞은 장소에 판매하여 그 반짝임을 유지할 수 있도록 합니다.</p>
                 </div>
             </div>
         </div>
@@ -436,7 +484,7 @@
     <section id="archive">
         <div class="section-title">
             <h2>ARCHIVE</h2>
-            <p>공개용 연구 및 프로젝트 기록</p>
+            <p>공개용 활동 및 기록</p>
         </div>
         <div class="grid-3">
             <div class="card">
@@ -454,7 +502,7 @@
         </div>
     </section>
 
-    <!-- CONFIDENTIAL SECTION (하단 비밀번호 입력 구역) -->
+    <!-- CONFIDENTIAL SECTION (비밀번호 입력 구역) -->
     <div class="confidential-section" id="confidential">
         <div class="section-title" style="margin-bottom: 30px;">
             <h2>CONFIDENTIAL</h2>
@@ -470,13 +518,10 @@
             <p id="errorMsg" style="color: #e53e3e; margin-top: 12px; font-size: 0.85rem; display: none;">암호가 올바르지 않습니다.</p>
         </div>
 
-        <!-- 비밀번호가 일치하면 나타나는 숨김 정보 박스 -->
-        <div class="secret-content" id="secretBox">
-            <h3>[ RESTRICTED ACCESS GRANTED ]</h3>
-            <p><strong>아키텍티움 기밀 관리 문서 #AC-8092</strong></p>
-            <br>
-            <p>보안 인증이 완료되어 기밀 정보가 해제되었습니다.</p>
-            <p>이곳에 숨겨두고 싶었던 비공개 설정, 특별 캐릭터 데이터, 비하인드 스토리 등을 자유롭게 적어두시면 됩니다.</p>
+        <!-- 비밀번호가 맞춰지면 열렸음을 알리는 안내 메시지 -->
+        <div class="secret-content-msg" id="secretMsg">
+            [ RESTRICTED ACCESS GRANTED ]<br>
+            보안 인증 완료 : DIVISIONS 목록에 기밀 부서(영업)가 공개되었습니다.
         </div>
     </div>
 
@@ -489,15 +534,21 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1234"; // <--- 원하는 비밀번호로 수정 가능합니다!
+            const correctPassword = "1234"; // <--- 원하는 비밀번호로 설정!
 
             if(password === correctPassword) {
-                const secretBox = document.getElementById('secretBox');
-                document.getElementById('errorMsg').style.display = 'none';
-                secretBox.style.display = 'block';
+                const salesDiv = document.getElementById('salesDivision');
+                const secretMsg = document.getElementById('secretMsg');
                 
-                // 비밀번호 통과 시 숨김 박스 위치로 이동
-                secretBox.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('errorMsg').style.display = 'none';
+                
+                // 1. 숨겨진 '영업' 부서 카드를 나타나게 함
+                salesDiv.style.display = 'block';
+                // 2. 하단 메시지 표시
+                secretMsg.style.display = 'block';
+                
+                // 3. 바로 DIVISIONS 위치로 스무스하게 스크롤 이동
+                salesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
             }
