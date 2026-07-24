@@ -15,9 +15,30 @@
             --text-sub: #5a6578;
             --accent-color: #0b2545;
             --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --hero-bg: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+                       radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.7) 0%, transparent 40%),
+                       radial-gradient(circle at 80% 80%, rgba(243, 232, 255, 0.6) 0%, transparent 40%),
+                       linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+            --header-bg: rgba(255, 255, 255, 0.85);
             --font-title: 'Cinzel', serif;
             --font-serif: 'Noto Serif KR', serif;
             --font-body: 'Noto Sans KR', sans-serif;
+        }
+
+        /* ----- 비밀번호 해제 시 색상 반전 (DARK / REVEAL MODE) ----- */
+        body.unlocked {
+            --bg-color: #0a0c10;
+            --text-main: #e2e8f0;
+            --text-sub: #94a3b8;
+            --accent-color: #ff4d4d;
+            --border-color: #2d3748;
+            --card-bg: #141a23;
+            --hero-bg: radial-gradient(circle at 50% 30%, rgba(20, 10, 15, 0.9) 0%, transparent 60%),
+                       radial-gradient(circle at 20% 20%, rgba(50, 10, 20, 0.5) 0%, transparent 40%),
+                       linear-gradient(135deg, #111318 0%, #050508 100%);
+            --header-bg: rgba(10, 12, 16, 0.9);
+            transition: background-color 0.8s ease, color 0.8s ease;
         }
 
         * {
@@ -33,6 +54,7 @@
             line-height: 1.8;
             word-break: keep-all;
             overflow-x: hidden;
+            transition: background-color 0.5s ease;
         }
 
         a {
@@ -51,10 +73,11 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 50px;
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: var(--header-bg);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            border-bottom: 1px solid var(--border-color);
             z-index: 1000;
+            transition: background-color 0.5s ease;
         }
 
         .logo {
@@ -80,7 +103,7 @@
         }
 
         nav a:hover {
-            color: #134074;
+            color: var(--accent-color);
         }
 
         /* ----- HERO SECTION ----- */
@@ -93,24 +116,9 @@
             align-items: center;
             text-align: center;
             padding: 120px 20px 80px 20px;
-            background: 
-                radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
-                radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.7) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(243, 232, 255, 0.6) 0%, transparent 40%),
-                linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
-            background-blend-mode: overlay, normal, normal, normal;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: 
-                linear-gradient(60deg, rgba(255,255,255,0.2) 25%, transparent 25.5%),
-                linear-gradient(-60deg, rgba(255,255,255,0.2) 25%, transparent 25.5%);
-            background-size: 100px 100px;
-            opacity: 0.4;
-            pointer-events: none;
+            background: var(--hero-bg);
+            background-blend-mode: overlay, normal, normal;
+            transition: background 0.8s ease;
         }
 
         .hero-container {
@@ -122,7 +130,14 @@
             border-radius: 8px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 50px rgba(11, 37, 69, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.8s ease;
+        }
+
+        body.unlocked .hero-container {
+            background: rgba(18, 24, 32, 0.8);
+            border-color: rgba(255, 77, 77, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
         .hero-quote {
@@ -136,12 +151,16 @@
             display: inline-block;
         }
 
+        body.unlocked .hero-quote {
+            color: #ff4d4d;
+        }
+
         .hero-quote::after {
             content: '';
             display: block;
             width: 40px;
             height: 2px;
-            background-color: #1e3a8a;
+            background-color: currentColor;
             margin: 15px auto 0 auto;
             opacity: 0.5;
         }
@@ -158,17 +177,13 @@
         .hero-description {
             font-family: var(--font-serif);
             font-size: 1rem;
-            color: #334155;
+            color: var(--text-main);
             line-height: 2;
             font-weight: 300;
         }
 
         .hero-description p {
             margin-bottom: 15px;
-        }
-
-        .hero-description p:last-child {
-            margin-bottom: 0;
         }
 
         /* ----- SECTION COMMON ----- */
@@ -236,14 +251,9 @@
         .card {
             border: 1px solid var(--border-color);
             padding: 35px 25px;
-            background-color: #ffffff;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--card-bg);
+            transition: all 0.5s ease;
             border-radius: 4px;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
         }
 
         .card h4 {
@@ -260,51 +270,52 @@
             line-height: 1.7;
         }
 
-        /* ----- 보육 과정 텍스트 스타일 변환 ----- */
+        /* 보육 과정 텍스트 스타일 변환 */
         .public-text {
             transition: all 0.4s ease;
         }
 
-        /* 비밀번호 해제 후 공개용 글에 그어지는 취소선 스타일 */
-        .unlocked .public-text {
+        body.unlocked .public-text {
             text-decoration: line-through;
-            color: #94a3b8;
-            opacity: 0.7;
+            color: var(--text-sub);
+            opacity: 0.5;
         }
 
-        /* 숨겨진 기밀 보육 문구 (기본: 숨김) */
         .hidden-text {
             display: none;
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px dashed #cbd5e1;
-            color: #991b1b; /* 붉은 포인트 컬러로 암화화 해제 강조 */
+            border-top: 1px dashed var(--border-color);
+            color: #ff4d4d;
             font-weight: 500;
             font-size: 0.9rem;
             line-height: 1.7;
         }
 
-        /* 비밀번호 해제 상태일 때 등장 */
-        .unlocked .hidden-text {
+        body.unlocked .hidden-text {
             display: block;
             animation: fadeIn 0.8s ease;
         }
 
-        /* 비밀 해제 전용 카드 스타일 (영업 부서) */
+        /* 비밀 해제 전용 카적 (영업 부서) */
         .card.secret-card {
             display: none;
-            background-color: #0b132b;
+            background-color: #1a0a0a;
             color: #ffffff;
-            border: 1px solid #1e293b;
+            border: 1px solid #ff4d4d;
             animation: fadeIn 0.8s ease;
         }
 
+        body.unlocked .card.secret-card {
+            display: block;
+        }
+
         .card.secret-card h4 {
-            color: #64dfdf;
+            color: #ff4d4d;
         }
 
         .card.secret-card p {
-            color: #d1d5db;
+            color: #e2e8f0;
         }
 
         .secret-badge {
@@ -319,12 +330,13 @@
             letter-spacing: 1px;
         }
 
-        /* ----- CONFIDENTIAL SECTION ----- */
+        /* ----- CONFIDENTIAL & ARTICLE SECTION ----- */
         .confidential-section {
             border-top: 1px solid var(--border-color);
-            background-color: #fafbfc;
+            background-color: var(--bg-color);
             max-width: 100%;
             padding: 100px 20px;
+            transition: background-color 0.5s ease;
         }
 
         .lock-container {
@@ -333,9 +345,10 @@
             text-align: center;
             padding: 40px 30px;
             border: 1px dashed var(--border-color);
-            background-color: #ffffff;
+            background-color: var(--card-bg);
             border-radius: 6px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: all 0.5s ease;
         }
 
         .lock-input-group {
@@ -348,15 +361,12 @@
         .lock-container input {
             padding: 12px 20px;
             border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
             font-size: 0.95rem;
             outline: none;
             width: 260px;
             border-radius: 4px;
-            transition: border-color 0.3s ease;
-        }
-
-        .lock-container input:focus {
-            border-color: var(--accent-color);
         }
 
         .lock-container button {
@@ -367,29 +377,54 @@
             cursor: pointer;
             font-size: 0.9rem;
             letter-spacing: 1px;
-            transition: background 0.3s ease;
             border-radius: 4px;
         }
 
-        .lock-container button:hover {
-            background-color: #134074;
+        /* 미셸 기자의 폭로 기사 박스 */
+        .article-box {
+            display: none;
+            max-width: 850px;
+            margin: 40px auto 0 auto;
+            padding: 50px 40px;
+            background-color: #11141a;
+            border: 1px solid #ff4d4d;
+            border-radius: 6px;
+            box-shadow: 0 10px 40px rgba(255, 77, 77, 0.15);
+            animation: fadeIn 0.8s ease;
+            color: #e2e8f0;
         }
 
-        .secret-content-msg {
-            display: none;
-            max-width: 600px;
-            margin: 25px auto 0 auto;
-            padding: 20px;
-            background-color: #0b132b;
-            color: #64dfdf;
-            text-align: center;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            animation: fadeIn 0.6s ease;
+        .article-header {
+            border-bottom: 1px solid rgba(255, 77, 77, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .article-header h3 {
+            font-family: var(--font-serif);
+            color: #ff4d4d;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .article-header p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .article-body p {
+            margin-bottom: 20px;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .article-body p:last-child {
+            margin-bottom: 0;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -400,7 +435,8 @@
             text-align: center;
             color: var(--text-sub);
             font-size: 0.85rem;
-            background-color: #ffffff;
+            background-color: var(--card-bg);
+            transition: background-color 0.5s ease;
         }
 
         /* RESPONSIVE */
@@ -414,7 +450,7 @@
             section { padding: 80px 20px; }
             .about-content, .grid-3 { grid-template-columns: 1fr; }
             .hero-title { font-size: 2.2rem; }
-            .hero-container { padding: 40px 20px; }
+            .article-box { padding: 30px 20px; }
             .lock-input-group { flex-direction: column; align-items: center; }
             .lock-container input { width: 100%; }
         }
@@ -467,7 +503,7 @@
     </section>
 
     <!-- DIVISIONS SECTION -->
-    <section id="divisions" style="background-color: #f1f5f9; max-width: 100%;">
+    <section id="divisions" style="background-color: var(--bg-color); max-width: 100%;">
         <div style="max-width: 1200px; margin: 0 auto;">
             <div class="section-title">
                 <h2>DIVISIONS</h2>
@@ -499,8 +535,8 @@
                     <p>세공소의 인원 및 원석들을 보호하기 위한 부서입니다.</p>
                 </div>
 
-                <!-- 비밀번호 입력 시 부서 목록 끝에 추가되는 기밀 부서 -->
-                <div class="card secret-card" id="salesDivision">
+                <!-- 비밀번호 입력 시 공개되는 기밀 부서 -->
+                <div class="card secret-card">
                     <span class="secret-badge">RESTRICTED</span>
                     <h4>영업</h4>
                     <p>연마 과정을 거쳐 보석으로 거듭난 보석들을 알맞은 장소에 판매하여 그 반짝임을 유지할 수 있도록 합니다.</p>
@@ -509,13 +545,13 @@
         </div>
     </section>
 
-    <!-- CARE PROCESS SECTION (기존 ARCHIVE에서 변경됨) -->
+    <!-- CARE PROCESS SECTION -->
     <section id="process">
         <div class="section-title">
             <h2>보육 과정</h2>
             <p>아키텍티움의 단계별 아동 케어 프로그램</p>
         </div>
-        <div class="grid-3" id="careGrid">
+        <div class="grid-3">
             <div class="card">
                 <h4>상담</h4>
                 <p class="public-text">아이들의 멘탈 케어 및 진로 계획에 대한 상담을 진행합니다.</p>
@@ -534,26 +570,39 @@
         </div>
     </section>
 
-    <!-- CONFIDENTIAL SECTION (비밀번호 입력 구역) -->
+    <!-- CONFIDENTIAL SECTION (비밀번호 입력 및 미셸 기자 기사) -->
     <div class="confidential-section" id="confidential">
         <div class="section-title" style="margin-bottom: 30px;">
             <h2>CONFIDENTIAL</h2>
             <p>보안 등급 제한 구역</p>
         </div>
         
-        <div class="lock-container">
+        <div class="lock-container" id="lockBox">
             <p style="color: var(--text-sub); font-size: 0.95rem;">본 영역은 승인된 인원만 접근할 수 있습니다. 보안 암호를 입력하십시오.</p>
             <div class="lock-input-group">
                 <input type="password" id="passInput" placeholder="ENTER PASSWORD" onkeydown="if(event.key==='Enter') checkPassword()">
                 <button onclick="checkPassword()">ACCESS</button>
             </div>
-            <p id="errorMsg" style="color: #e53e3e; margin-top: 12px; font-size: 0.85rem; display: none;">암호가 올바르지 않습니다.</p>
+            <p id="errorMsg" style="color: #ff4d4d; margin-top: 12px; font-size: 0.85rem; display: none;">암호가 올바르지 않습니다.</p>
         </div>
 
-        <!-- 비밀번호가 맞춰지면 열렸음을 알리는 안내 메시지 -->
-        <div class="secret-content-msg" id="secretMsg">
-            [ RESTRICTED ACCESS GRANTED ]<br>
-            보안 인증 완료 : DIVISIONS 기밀 부서 공개 및 보육 과정의 본래 지침이 해제되었습니다.
+        <!-- 미셸 기자의 폭로 기사 박스 -->
+        <div class="article-box" id="articleBox">
+            <div class="article-header">
+                <h3>[ 미셸 **** 기자의 기사 ]</h3>
+                <p>- 입막음 완료, 확인 후 처리 부탁드립니다.</p>
+            </div>
+            <div class="article-body">
+                <p><strong>아키텍티움.</strong><br>
+                설계(Architect)라는 단어를 기반으로 만들어진 거 같은 이 조직은 겉으로는 고아원 및 아동 보호 시설으로 위장하고 있지만 그 실체는 인신매매 집단에 가깝다고 할 수 있다. 고아와 같이 가정을 잃은 아이들 혹은 재능이 있지만 제대로 된 기반이 없는 아이들을 데리고 와 보호, 교육시켜 아이들의 재능과 수준에 맞는 집단에 넘겨 수고비용을 받는 집단이다. 이렇게 본다면 아이들의 미래를 위해서, 그리고 사회를 위해서 헌신하는 것으로 보이지만 해당 집단에서 영업의 대상으로 삼는 집단은 양지에 있는 집단 뿐만 아니라 음지에 있는 집단도 포함되며 해당 집단이 교육 대상으로 삼고 있는 아이들의 재능이 꼭 살아서 활동이 가능한 분야만 있는 것이 아니다보니... 인신 공양을 위한 제물 공급을 위해서 연마가 완료된 아이를 판매하는 경우도 존재한다고 한다.</p>
+
+                <p>물론 겉으로 보이는 활동은 어디까지나 아동 보호 시설이기에 아이를 입양하고자 하는 부모가 있다면 조건을 확인한 이후 아이를 양도하는 경우도 있긴 하다. 해당 시설 소속이었던 아이들의 특징으로는 헌신적이고 자신감이 넘치며 우수하다는 특징과 이름이 있다. 자신이 할 수 있는 일을 위해서 지나치게 스스로를 갈아 넣어서 자신이 속한 집단에 헌신하는 모습과 공통적으로 이름에 '보석'의 이름이 들어간다는 것.</p>
+
+                <p>해당 집단의 시작은 1975년 프랑스에서 피에르라고 하는 어느 졸부가 프로방스에 고아원을 지으면서 시작된 것으로 보인다, 그는 그 지역에서 성격이 좋기로 유명한 졸부였으며 아이들을 사랑하는 착한 사람이라는 평가를 받고는 했다. 본래 돈이 많은 사람은 그 만큼 인맥이 좋은 법, 그는 자신이 가진 인맥을 동원하여 고아원을 키웠고 그와 동시에 다양한 지역에 고아원을 세우면서 아키텍티움을 성장시킨 것으로 보인다.<br>
+                정확히 어느 시점에서 아키텍티움이 인신매매 집단으로 변질한 것인지 아니면 처음부터 인신매매 집단이었지만 대외적인 이미지를 위해서 고아원을 운영한 것인지 알 수 없지만 첫 거래는 1997년 어느 공인 오컬트 집단인 [사바트]가 성인이 된 고아를 사간 것으로 시작된 것으로 보인다.</p>
+
+                <p>해당 세력은 인신매매를 하는 점에서 굉장히 위험한 집단이며 빠른 처리가 필요한 곳으로 보이지만 다양한 집단과의 연계성을 가지고 있으며 여러 지역에 거점을 가지고 있기에 제대로 처리하지 못 하면 점조직화 되고 변질되어 다른 의미로 위험을 가져올 가능성이 높아 보인다.</p>
+            </div>
         </div>
     </div>
 
@@ -566,26 +615,19 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1234"; // <--- 원하는 비밀번호로 수정 가능합니다!
+            const correctPassword = "1225"; // <--- 원하시는 암호로 지정!
 
             if(password === correctPassword) {
-                const salesDiv = document.getElementById('salesDivision');
-                const careGrid = document.getElementById('careGrid');
-                const secretMsg = document.getElementById('secretMsg');
-                
+                // 1. body 전체에 unlocked 클래스를 부여하여 색상 반전 (다크 모드 & 레드 포인트)
+                document.body.classList.add('unlocked');
                 document.getElementById('errorMsg').style.display = 'none';
-                
-                // 1. 숨겨진 '영업' 부서 공개
-                salesDiv.style.display = 'block';
-                
-                // 2. 보육 과정 영역에 unlocked 클래스 추가 (취소선 및 숨겨진 문구 표시)
-                careGrid.classList.add('unlocked');
-                
-                // 3. 하단 안내 메시지 표시
-                secretMsg.style.display = 'block';
-                
-                // 4. 보육 과정 위치로 스무스하게 스크롤 이동
-                careGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // 2. 미셸 기자 폭로 기사 박스 표시
+                const articleBox = document.getElementById('articleBox');
+                articleBox.style.display = 'block';
+
+                // 3. 기사 위치로 부드럽게 스크롤 이동
+                articleBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
             }
