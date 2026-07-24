@@ -207,8 +207,9 @@
         .about-text h3 {
             font-size: 1.5rem;
             margin-bottom: 20px;
-            font-weight: 400;
+            font-weight: 600;
             font-family: var(--font-serif);
+            color: var(--accent-color);
         }
 
         .about-text p {
@@ -394,13 +395,14 @@
     <section id="about">
         <div class="section-title">
             <h2>ABOUT ARCHITECTIUM</h2>
-            <p>기관 개요 및 설립 목적</p>
+            <p>기관 개요 및 교육 철학</p>
         </div>
         <div class="about-content">
             <div class="about-text">
-                <h3>원석을 다듬어 찬란한 가치를 만드는 곳</h3>
-                <p>아키텍티움은 감춰진 가능성을 발굴하고 전문적인 가공 및 보살핌을 통해 세상에 하나뿐인 빛을 발할 수 있도록 지원하는 전문 기관입니다.</p>
-                <p>우리는 체계적인 가이드라인과 헌신적인 관리를 통해 수많은 가능성들이 올바른 궤도에 오를 수 있도록 함께합니다.</p>
+                <h3>아이들의 반짝임을 세공하는 장소</h3>
+                <p><strong>아키텍티움</strong>은 고아 및 보호를 필요로 하는 아이들을 안전하게 보호하고 교육하는 전문 교육기관입니다.</p>
+                <p>우리는 아이들이 각자 잘할 수 있는 분야를 세심하게 파악하고 맞춤형 지도 과정을 거쳐 자신만의 빛을 발하도록 돕고 있습니다.</p>
+                <p>아키텍티움은 아이들의 찬란한 미래와 행복을 위해서 최선을 다하고 있습니다.</p>
             </div>
             <div class="about-img"></div>
         </div>
@@ -452,7 +454,7 @@
         </div>
     </section>
 
-    <!-- CONFIDENTIAL SECTION (맨 아래 위치한 비밀번호 입력 및 정보 해제 구역) -->
+    <!-- CONFIDENTIAL SECTION (하단 비밀번호 입력 구역) -->
     <div class="confidential-section" id="confidential">
         <div class="section-title" style="margin-bottom: 30px;">
             <h2>CONFIDENTIAL</h2>
@@ -468,12 +470,12 @@
             <p id="errorMsg" style="color: #e53e3e; margin-top: 12px; font-size: 0.85rem; display: none;">암호가 올바르지 않습니다.</p>
         </div>
 
-        <!-- 비밀번호가 맞으면 이 영역이 드러납니다 -->
+        <!-- 비밀번호가 일치하면 나타나는 숨김 정보 박스 -->
         <div class="secret-content" id="secretBox">
             <h3>[ RESTRICTED ACCESS GRANTED ]</h3>
             <p><strong>아키텍티움 기밀 관리 문서 #AC-8092</strong></p>
             <br>
-            <p>보안 인증이 완료되어 비밀 정보가 해제되었습니다.</p>
+            <p>보안 인증이 완료되어 기밀 정보가 해제되었습니다.</p>
             <p>이곳에 숨겨두고 싶었던 비공개 설정, 특별 캐릭터 데이터, 비하인드 스토리 등을 자유롭게 적어두시면 됩니다.</p>
         </div>
     </div>
@@ -487,14 +489,14 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1234"; // <--- 원하시는 비밀번호로 설정해 주세요!
+            const correctPassword = "1234"; // <--- 원하는 비밀번호로 수정 가능합니다!
 
             if(password === correctPassword) {
                 const secretBox = document.getElementById('secretBox');
                 document.getElementById('errorMsg').style.display = 'none';
                 secretBox.style.display = 'block';
                 
-                // 비밀번호가 맞았을 때 자연스럽게 숨겨진 박스 위치로 스크롤 이동
+                // 비밀번호 통과 시 숨김 박스 위치로 이동
                 secretBox.scrollIntoView({ behavior: 'smooth' });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
