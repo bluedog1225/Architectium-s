@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANIZATION | OFFICIAL SITE</title>
+    <!-- Google Fonts import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcfcfc;
+            --text-main: #111111;
+            --text-sub: #666666;
+            --accent-color: #0f2b48; /* 세련된 딥 네이비 */
+            --border-color: #e5e5e5;
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Noto Sans KR', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ----- HEADER ----- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ----- HERO SECTION ----- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        /* ----- SECTION COMMON ----- */
+        section {
+            padding: 120px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        /* ----- ABOUT ----- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--text-sub);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            border-radius: 2px;
+        }
+
+        /* ----- DIVISIONS ----- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            background-color: #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .card h4 {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* ----- CONFIDENTIAL (LOCKED) ----- */
+        .lock-container {
+            text-align: center;
+            padding: 80px 20px;
+            border: 1px dashed var(--border-color);
+            background-color: #ffffff;
+        }
+
+        .lock-container input {
+            padding: 12px 20px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            outline: none;
+            width: 250px;
+            margin-right: 10px;
+        }
+
+        .lock-container button {
+            padding: 12px 25px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: background 0.3s ease;
+        }
+
+        .lock-container button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .secret-content {
+            display: none;
+            padding: 30px;
+            background-color: #111;
+            color: #fff;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+
+        .secret-content h3 {
+            color: #ff4d4d;
+            margin-bottom: 15px;
+            font-family: var(--font-title);
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 50px;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            background-color: #ffffff;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            nav ul { gap: 15px; }
+            section { padding: 80px 20px; }
+            .about-content, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">ORGANIZATION</div>
+        <nav>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#divisions">Divisions</a></li>
+                <li><a href="#archive">Archive</a></li>
+                <li><a href="#confidential">Confidential</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>WE SHAPE THE FUTURE</h1>
+        <p>인류의 새로운 비전을 제시하는 혁신적인 가치와 미래 방향성을 소개합니다.</p>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-title">
+            <h2>ABOUT US</h2>
+            <p>집단 개요 및 주요 설립 목적</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>세계의 새로운 질서를 이끄는 최고 권위 집단</h3>
+                <p>본 조직은 범세계적 가치 창출과 정돈된 질서를 구축하기 위해 설립되었습니다.</p>
+                <p>우리는 각 분야 최고 전문가들의 네트워크를 바탕으로 고유한 임무를 수행하며, 신념과 보안을 최우선으로 가치 있게 여깁니다.</p>
+            </div>
+            <div class="about-img"></div>
+        </div>
+    </section>
+
+    <!-- DIVISIONS SECTION -->
+    <section id="divisions" style="background-color: #f7f7f7; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-title">
+                <h2>DIVISIONS</h2>
+                <p>산하 주요 부서 및 전담 기구</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>01. STRATEGY</h4>
+                    <p>전략 기획 및 핵심 의사결정을 담당하는 총괄 부서입니다. 전체 부서의 연계 작전을 통제합니다.</p>
+                </div>
+                <div class="card">
+                    <h4>02. RESEARCH</h4>
+                    <p>미래 기술 및 신물질, 미지의 현상을 연구 분석하여 최상의 솔루션을 개발합니다.</p>
+                </div>
+                <div class="card">
+                    <h4>03. SECURITY</h4>
+                    <p>내부 보안 관리 및 외부위협 차단, 기밀 자산 보호 임무를 완벽하게 집행합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHIVE SECTION -->
+    <section id="archive">
+        <div class="section-title">
+            <h2>ARCHIVE</h2>
+            <p>공개용 주요 활동기록 및 성과</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h4>PROJECT A</h4>
+                <p>2026 글로벌 기술 세미나 주최 및 공식 가이드라인 발표 완료.</p>
+            </div>
+            <div class="card">
+                <h4>PROJECT B</h4>
+                <p>신규 인프라 구축 건에 대한 제1차 정례 보고서 채택.</p>
+            </div>
+            <div class="card">
+                <h4>PROJECT C</h4>
+                <p>대외 협력 기구와의 연합 워크숍 개최 및 합의문 체결.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIDENTIAL SECTION (SECRET/PASSWORD) -->
+    <section id="confidential">
+        <div class="section-title">
+            <h2>CONFIDENTIAL</h2>
+            <p>보안 등급 1급 접근 제한 구역</p>
+        </div>
+        
+        <div class="lock-container" id="lockBox">
+            <p style="margin-bottom: 20px; color: var(--text-sub);">본 영역은 승인된 인원만 접근 가능합니다. 암호를 입력하십시오.</p>
+            <input type="password" id="passInput" placeholder="ENTER PASSWORD">
+            <button onclick="checkPassword()">ACCESS</button>
+            <p id="errorMsg" style="color: red; margin-top: 10px; display: none;">암호가 올바르지 않습니다.</p>
+        </div>
+
+        <div class="secret-content" id="secretBox">
+            <h3>[ RESTRICTED ACCESS GRANTED ]</h3>
+            <p><strong>최종 암호화 문서 #8092-B</strong></p>
+            <br>
+            <p>기밀 항목이 성공적으로 열람되었습니다. 여기에 보관하고 싶은 중요 설정이나 비밀 문서 내용(예: 특정 캐릭터 비하인드, 특수 작전 일지 등)을 작성하세요.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 ORGANIZATION. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('passInput').value;
+            const correctPassword = "1234"; // <--- 원하시는 비밀번호로 수정 가능합니다!
+
+            if(password === correctPassword) {
+                document.getElementById('lockBox').style.display = 'none';
+                document.getElementById('secretBox').style.display = 'block';
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
