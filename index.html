@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORGANIZATION | OFFICIAL SITE</title>
+    <title>아키텍티움 | ARCHITECTIUM</title>
     <!-- Google Fonts import -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #fcfcfc;
-            --text-main: #111111;
-            --text-sub: #666666;
-            --accent-color: #0f2b48; /* 세련된 딥 네이비 */
-            --border-color: #e5e5e5;
+            --bg-color: #f7f9fc;
+            --text-main: #121820;
+            --text-sub: #5a6578;
+            --accent-color: #0b2545;
+            --gem-glow: rgba(186, 215, 233, 0.4);
+            --border-color: #e2e8f0;
             --font-title: 'Cinzel', serif;
+            --font-serif: 'Noto Serif KR', serif;
             --font-body: 'Noto Sans KR', sans-serif;
         }
 
@@ -29,8 +31,9 @@
             font-family: var(--font-body);
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.8;
             word-break: keep-all;
+            overflow-x: hidden;
         }
 
         a {
@@ -49,17 +52,18 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 50px;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
             z-index: 1000;
         }
 
         .logo {
-            font-family: var(--font-title);
-            font-size: 1.4rem;
-            font-weight: 700;
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
             letter-spacing: 2px;
+            color: var(--accent-color);
         }
 
         nav ul {
@@ -69,45 +73,106 @@
         }
 
         nav a {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             transition: color 0.3s ease;
         }
 
         nav a:hover {
-            color: var(--accent-color);
+            color: #134074;
         }
 
-        /* ----- HERO SECTION ----- */
+        /* ----- GEM-LIKE HERO SECTION ----- */
         .hero {
-            height: 100vh;
+            position: relative;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-            color: #ffffff;
-            margin-top: 0;
+            padding: 120px 20px 80px 20px;
+            
+            /* 보석 패싯(Facet) 느낌의 다중 그라디언트 및 영롱한 빛 배경 */
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+                radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.7) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(243, 232, 255, 0.6) 0%, transparent 40%),
+                linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+            background-blend-mode: overlay, normal, normal, normal;
         }
 
-        .hero h1 {
-            font-family: var(--font-title);
-            font-size: 3rem;
-            letter-spacing: 4px;
-            margin-bottom: 20px;
-            font-weight: 400;
+        /* 보석 단면 연출용 장식 배경 오버레이 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                linear-gradient(60deg, rgba(255,255,255,0.2) 25%, transparent 25.5%),
+                linear-gradient(-60deg, rgba(255,255,255,0.2) 25%, transparent 25.5%);
+            background-size: 100px 100px;
+            opacity: 0.4;
+            pointer-events: none;
         }
 
-        .hero p {
-            font-size: 1.1rem;
-            font-weight: 300;
+        .hero-container {
+            position: relative;
+            max-width: 800px;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 60px 40px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 50px rgba(11, 37, 69, 0.08);
+        }
+
+        .hero-quote {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: #1e3a8a;
+            font-weight: 600;
             letter-spacing: 1px;
-            max-width: 600px;
-            opacity: 0.9;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-quote::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: #1e3a8a;
+            margin: 15px auto 0 auto;
+            opacity: 0.5;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: #334155;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .hero-description p {
+            margin-bottom: 15px;
+        }
+
+        .hero-description p:last-child {
+            margin-bottom: 0;
         }
 
         /* ----- SECTION COMMON ----- */
@@ -127,6 +192,7 @@
             font-size: 2rem;
             letter-spacing: 3px;
             margin-bottom: 10px;
+            color: var(--accent-color);
         }
 
         .section-title p {
@@ -134,7 +200,7 @@
             font-size: 0.95rem;
         }
 
-        /* ----- ABOUT ----- */
+        /* ----- ABOUT SECTION ----- */
         .about-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -146,6 +212,7 @@
             font-size: 1.5rem;
             margin-bottom: 20px;
             font-weight: 400;
+            font-family: var(--font-serif);
         }
 
         .about-text p {
@@ -157,11 +224,12 @@
         .about-img {
             width: 100%;
             height: 400px;
-            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
-            border-radius: 2px;
+            background: linear-gradient(rgba(11, 37, 69, 0.1), rgba(11, 37, 69, 0.1)), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
         }
 
-        /* ----- DIVISIONS ----- */
+        /* ----- DIVISIONS SECTION ----- */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -173,11 +241,12 @@
             padding: 40px 30px;
             background-color: #ffffff;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 4px;
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
         }
 
         .card h4 {
@@ -198,6 +267,7 @@
             padding: 80px 20px;
             border: 1px dashed var(--border-color);
             background-color: #ffffff;
+            border-radius: 4px;
         }
 
         .lock-container input {
@@ -207,34 +277,36 @@
             outline: none;
             width: 250px;
             margin-right: 10px;
+            border-radius: 2px;
         }
 
         .lock-container button {
             padding: 12px 25px;
-            background-color: var(--text-main);
+            background-color: var(--accent-color);
             color: #ffffff;
             border: none;
             cursor: pointer;
             font-size: 0.9rem;
             letter-spacing: 1px;
             transition: background 0.3s ease;
+            border-radius: 2px;
         }
 
         .lock-container button:hover {
-            background-color: var(--accent-color);
+            background-color: #134074;
         }
 
         .secret-content {
             display: none;
-            padding: 30px;
-            background-color: #111;
-            color: #fff;
+            padding: 40px;
+            background-color: #0b132b;
+            color: #ffffff;
             margin-top: 30px;
             border-radius: 4px;
         }
 
         .secret-content h3 {
-            color: #ff4d4d;
+            color: #64dfdf;
             margin-bottom: 15px;
             font-family: var(--font-title);
         }
@@ -255,7 +327,8 @@
             nav ul { gap: 15px; }
             section { padding: 80px 20px; }
             .about-content, .grid-3 { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2rem; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-container { padding: 40px 20px; }
         }
     </style>
 </head>
@@ -263,10 +336,10 @@
 
     <!-- HEADER -->
     <header>
-        <div class="logo">ORGANIZATION</div>
+        <div class="logo">아키텍티움</div>
         <nav>
             <ul>
-                <li><a href="#about">About Us</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#divisions">Divisions</a></li>
                 <li><a href="#archive">Archive</a></li>
                 <li><a href="#confidential">Confidential</a></li>
@@ -274,47 +347,55 @@
         </nav>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- MAIN HERO SECTION -->
     <div class="hero">
-        <h1>WE SHAPE THE FUTURE</h1>
-        <p>인류의 새로운 비전을 제시하는 혁신적인 가치와 미래 방향성을 소개합니다.</p>
+        <div class="hero-container">
+            <div class="hero-quote">"깎이지 않는 원석은 빛나지 않습니다."</div>
+            <h1 class="hero-title">아키텍티움</h1>
+            <div class="hero-description">
+                <p>세상에서 빛을 보지 못 한 수많은 아이들에게 그에 맞는 손길을!</p>
+                <p>세상의 아이들은 모두 찬란한 반짝임을 가지고 태어나지만 제대로 된 손길을 거치지 못 하고 있습니다.</p>
+                <p>세상에는 세공을 필요로 하는 아이들이 굉장히 많습니다. 제대로 된 손길을 받지 못 하여 제대로 된 빛을 받지 못하고 지는 아이들이 굉장히 많습니다.</p>
+                <p>그렇기에 우리는 손길을 받지 못 하고 도움을 필요로 하는 수 많은 원석들에 손을 내밀어야 합니다. 그 원석들이 본래 가져야 할 빛을 가질 수 있도록 해야 합니다.</p>
+            </div>
+        </div>
     </div>
 
     <!-- ABOUT SECTION -->
     <section id="about">
         <div class="section-title">
-            <h2>ABOUT US</h2>
-            <p>집단 개요 및 주요 설립 목적</p>
+            <h2>ABOUT ARCHITECTIUM</h2>
+            <p>기관 개요 및 설립 목적</p>
         </div>
         <div class="about-content">
             <div class="about-text">
-                <h3>세계의 새로운 질서를 이끄는 최고 권위 집단</h3>
-                <p>본 조직은 범세계적 가치 창출과 정돈된 질서를 구축하기 위해 설립되었습니다.</p>
-                <p>우리는 각 분야 최고 전문가들의 네트워크를 바탕으로 고유한 임무를 수행하며, 신념과 보안을 최우선으로 가치 있게 여깁니다.</p>
+                <h3>원석을 다듬어 찬란한 가치를 만드는 곳</h3>
+                <p>아키텍티움은 감춰진 가능성을 발굴하고 전문적인 가공 및 보살핌을 통해 세상에 하나뿐인 빛을 발할 수 있도록 지원하는 전문 기관입니다.</p>
+                <p>우리는 체계적인 가이드라인과 헌신적인 관리를 통해 수많은 가능성들이 올바른 궤도에 오를 수 있도록 함께합니다.</p>
             </div>
             <div class="about-img"></div>
         </div>
     </section>
 
     <!-- DIVISIONS SECTION -->
-    <section id="divisions" style="background-color: #f7f7f7; max-width: 100%;">
+    <section id="divisions" style="background-color: #f1f5f9; max-width: 100%;">
         <div style="max-width: 1200px; margin: 0 auto;">
             <div class="section-title">
                 <h2>DIVISIONS</h2>
-                <p>산하 주요 부서 및 전담 기구</p>
+                <p>주요 부서 및 역할</p>
             </div>
             <div class="grid-3">
                 <div class="card">
-                    <h4>01. STRATEGY</h4>
-                    <p>전략 기획 및 핵심 의사결정을 담당하는 총괄 부서입니다. 전체 부서의 연계 작전을 통제합니다.</p>
+                    <h4>01. DISCOVERY</h4>
+                    <p>도움이 필요한 원석을 발굴하고 잠재된 적성과 가능성을 정밀 탐색하는 부서입니다.</p>
                 </div>
                 <div class="card">
-                    <h4>02. RESEARCH</h4>
-                    <p>미래 기술 및 신물질, 미지의 현상을 연구 분석하여 최상의 솔루션을 개발합니다.</p>
+                    <h4>02. REFINING</h4>
+                    <p>전문적인 세공 과정을 거치듯 개개인에게 최적화된 맞춤형 성장 프로그램을 지원합니다.</p>
                 </div>
                 <div class="card">
-                    <h4>03. SECURITY</h4>
-                    <p>내부 보안 관리 및 외부위협 차단, 기밀 자산 보호 임무를 완벽하게 집행합니다.</p>
+                    <h4>03. GUARDIAN</h4>
+                    <p>원석들이 본래의 빛을 가질 때까지 외부의 위험으로부터 안정적으로 보호하고 관리합니다.</p>
                 </div>
             </div>
         </div>
@@ -324,20 +405,20 @@
     <section id="archive">
         <div class="section-title">
             <h2>ARCHIVE</h2>
-            <p>공개용 주요 활동기록 및 성과</p>
+            <p>공개용 연구 및 프로젝트 기록</p>
         </div>
         <div class="grid-3">
             <div class="card">
                 <h4>PROJECT A</h4>
-                <p>2026 글로벌 기술 세미나 주최 및 공식 가이드라인 발표 완료.</p>
+                <p>원석 발굴 및 맞춤 케어 시스템 정례 보고서.</p>
             </div>
             <div class="card">
                 <h4>PROJECT B</h4>
-                <p>신규 인프라 구축 건에 대한 제1차 정례 보고서 채택.</p>
+                <p>지역 네트워크 연계 세공 인프라 확장 현황.</p>
             </div>
             <div class="card">
                 <h4>PROJECT C</h4>
-                <p>대외 협력 기구와의 연합 워크숍 개최 및 합의문 체결.</p>
+                <p>찬란한 빛을 발휘한 주요 성공 사례 및 아카이브.</p>
             </div>
         </div>
     </section>
@@ -346,11 +427,11 @@
     <section id="confidential">
         <div class="section-title">
             <h2>CONFIDENTIAL</h2>
-            <p>보안 등급 1급 접근 제한 구역</p>
+            <p>보안 등급 제한 구역</p>
         </div>
         
         <div class="lock-container" id="lockBox">
-            <p style="margin-bottom: 20px; color: var(--text-sub);">본 영역은 승인된 인원만 접근 가능합니다. 암호를 입력하십시오.</p>
+            <p style="margin-bottom: 20px; color: var(--text-sub);">본 영역은 승인된 인원만 접근할 수 있습니다. 보안 암호를 입력하십시오.</p>
             <input type="password" id="passInput" placeholder="ENTER PASSWORD">
             <button onclick="checkPassword()">ACCESS</button>
             <p id="errorMsg" style="color: red; margin-top: 10px; display: none;">암호가 올바르지 않습니다.</p>
@@ -358,22 +439,22 @@
 
         <div class="secret-content" id="secretBox">
             <h3>[ RESTRICTED ACCESS GRANTED ]</h3>
-            <p><strong>최종 암호화 문서 #8092-B</strong></p>
+            <p><strong>아키텍티움 기밀 관리 문서 #AC-8092</strong></p>
             <br>
-            <p>기밀 항목이 성공적으로 열람되었습니다. 여기에 보관하고 싶은 중요 설정이나 비밀 문서 내용(예: 특정 캐릭터 비하인드, 특수 작전 일지 등)을 작성하세요.</p>
+            <p>기밀 영역이 정상 해제되었습니다. 여기에 보안 설정이나 비하인드 스토리, 비공개 캐릭터 데이터 등을 추가하실 수 있습니다.</p>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 ORGANIZATION. ALL RIGHTS RESERVED.</p>
+        <p>&copy; 2026 ARCHITECTIUM. ALL RIGHTS RESERVED.</p>
     </footer>
 
     <!-- JAVASCRIPT -->
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1234"; // <--- 원하시는 비밀번호로 수정 가능합니다!
+            const correctPassword = "1225"; // 원하시는 비밀번호로 변경 가능합니다!
 
             if(password === correctPassword) {
                 document.getElementById('lockBox').style.display = 'none';
