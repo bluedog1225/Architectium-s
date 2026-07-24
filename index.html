@@ -39,6 +39,14 @@
                        linear-gradient(135deg, #111318 0%, #050508 100%);
             --header-bg: rgba(10, 12, 16, 0.9);
             transition: background-color 0.8s ease, color 0.8s ease;
+            animation: redAlertFlash 0.6s ease-in-out;
+        }
+
+        /* 기밀 해제 순간 번쩍이는 경고 플래시 애니메이션 */
+        @keyframes redAlertFlash {
+            0% { background-color: #3b0707; }
+            50% { background-color: #6b0000; }
+            100% { background-color: #0a0c10; }
         }
 
         * {
@@ -60,6 +68,28 @@
         a {
             color: inherit;
             text-decoration: none;
+        }
+
+        /* ----- 애니메이션 모션 정의 ----- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ----- HEADER ----- */
@@ -135,9 +165,9 @@
         }
 
         body.unlocked .hero-container {
-            background: rgba(18, 24, 32, 0.8);
-            border-color: rgba(255, 77, 77, 0.3);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: rgba(18, 24, 32, 0.85);
+            border-color: rgba(255, 77, 77, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
         .hero-quote {
@@ -239,6 +269,11 @@
             background: linear-gradient(rgba(11, 37, 69, 0.1), rgba(11, 37, 69, 0.1)), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
             border-radius: 4px;
             border: 1px solid var(--border-color);
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
         }
 
         /* ----- DIVISIONS & CARE SECTION ----- */
@@ -252,8 +287,13 @@
             border: 1px solid var(--border-color);
             padding: 35px 25px;
             background-color: var(--card-bg);
-            transition: all 0.5s ease;
+            transition: all 0.4s ease;
             border-radius: 4px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
         }
 
         .card h4 {
@@ -294,20 +334,20 @@
 
         body.unlocked .hidden-text {
             display: block;
-            animation: fadeIn 0.8s ease;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* 비밀 해제 전용 카적 (영업 부서) */
+        /* 비밀 해제 전용 카드 (영업 부서) */
         .card.secret-card {
             display: none;
             background-color: #1a0a0a;
             color: #ffffff;
             border: 1px solid #ff4d4d;
-            animation: fadeIn 0.8s ease;
         }
 
         body.unlocked .card.secret-card {
             display: block;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .card.secret-card h4 {
@@ -378,6 +418,7 @@
             font-size: 0.9rem;
             letter-spacing: 1px;
             border-radius: 4px;
+            transition: background 0.3s ease;
         }
 
         /* 미셸 기자의 폭로 기사 박스 */
@@ -390,8 +431,11 @@
             border: 1px solid #ff4d4d;
             border-radius: 6px;
             box-shadow: 0 10px 40px rgba(255, 77, 77, 0.15);
-            animation: fadeIn 0.8s ease;
             color: #e2e8f0;
+        }
+
+        body.unlocked .article-box {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .article-header {
@@ -421,11 +465,6 @@
 
         .article-body p:last-child {
             margin-bottom: 0;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ----- FOOTER ----- */
@@ -459,7 +498,7 @@
 <body>
 
     <!-- HEADER -->
-    <header>
+    <header class="fade-in-up">
         <div class="logo">아키텍티움</div>
         <nav>
             <ul>
@@ -473,7 +512,7 @@
 
     <!-- MAIN HERO SECTION -->
     <div class="hero">
-        <div class="hero-container">
+        <div class="hero-container fade-in-up delay-1">
             <div class="hero-quote">"깎이지 않는 원석은 빛나지 않습니다."</div>
             <h1 class="hero-title">아키텍티움</h1>
             <div class="hero-description">
@@ -486,7 +525,7 @@
     </div>
 
     <!-- ABOUT SECTION -->
-    <section id="about">
+    <section id="about" class="fade-in-up delay-2">
         <div class="section-title">
             <h2>ABOUT ARCHITECTIUM</h2>
             <p>기관 개요 및 교육 철학</p>
@@ -599,7 +638,7 @@
                 <p>물론 겉으로 보이는 활동은 어디까지나 아동 보호 시설이기에 아이를 입양하고자 하는 부모가 있다면 조건을 확인한 이후 아이를 양도하는 경우도 있긴 하다. 해당 시설 소속이었던 아이들의 특징으로는 헌신적이고 자신감이 넘치며 우수하다는 특징과 이름이 있다. 자신이 할 수 있는 일을 위해서 지나치게 스스로를 갈아 넣어서 자신이 속한 집단에 헌신하는 모습과 공통적으로 이름에 '보석'의 이름이 들어간다는 것.</p>
 
                 <p>해당 집단의 시작은 1975년 프랑스에서 피에르라고 하는 어느 졸부가 프로방스에 고아원을 지으면서 시작된 것으로 보인다, 그는 그 지역에서 성격이 좋기로 유명한 졸부였으며 아이들을 사랑하는 착한 사람이라는 평가를 받고는 했다. 본래 돈이 많은 사람은 그 만큼 인맥이 좋은 법, 그는 자신이 가진 인맥을 동원하여 고아원을 키웠고 그와 동시에 다양한 지역에 고아원을 세우면서 아키텍티움을 성장시킨 것으로 보인다.<br>
-                정확히 어느 시점에서 아키텍티움이 인신매매 집단으로 변질한 것인지 아니면 처음부터 인신매매 집단이었지만 대외적인 이미지를 위해서 고아원을 운영한 것인지 알 수 없지만 첫 거래는 1997년 어느 공인 오컬트 집단인 [사바트]가 성인이 된 고아를 사간 것으로 시작된 것으로 보인다.</p>
+                정확히 어느 시점에서 아키텍티움이 인신매매 집단으로 변질한 것인지 아니면 처음부터 인신매매 집단이었지만 대외적인 이미지를 위해서 고아원을 운영한 것인지 알 수 없지만 첫 거래는 1983년 어느 공인 오컬트 집단인 [사바트]가 성인이 된 고아를 사간 것으로 시작된 것으로 보인다.</p>
 
                 <p>해당 세력은 인신매매를 하는 점에서 굉장히 위험한 집단이며 빠른 처리가 필요한 곳으로 보이지만 다양한 집단과의 연계성을 가지고 있으며 여러 지역에 거점을 가지고 있기에 제대로 처리하지 못 하면 점조직화 되고 변질되어 다른 의미로 위험을 가져올 가능성이 높아 보인다.</p>
             </div>
@@ -615,19 +654,21 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1225"; // <--- 원하시는 암호로 지정!
+            const correctPassword = "1234"; 
 
             if(password === correctPassword) {
-                // 1. body 전체에 unlocked 클래스를 부여하여 색상 반전 (다크 모드 & 레드 포인트)
+                // 1. body 전체 다크/레드 톤 전환 및 번쩍이는 경고 연출
                 document.body.classList.add('unlocked');
                 document.getElementById('errorMsg').style.display = 'none';
 
                 // 2. 미셸 기자 폭로 기사 박스 표시
-                const articleBox = document.getElementById('articleBox');
-                articleBox.style.display = 'block';
+                document.getElementById('articleBox').style.display = 'block';
 
-                // 3. 기사 위치로 부드럽게 스크롤 이동
-                articleBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // 3. 화면 최상단(Hero 영역)으로 부드럽게 스크롤 이동
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
             }
