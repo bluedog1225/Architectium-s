@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARCHITECTIUM | ARCHITECTIUM</title>
+    <title>아키텍티움 | ARCHITECTIUM</title>
     <!-- Google Fonts import -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,6 @@
             --text-main: #121820;
             --text-sub: #5a6578;
             --accent-color: #0b2545;
-            --gem-glow: rgba(186, 215, 233, 0.4);
             --border-color: #e2e8f0;
             --font-title: 'Cinzel', serif;
             --font-serif: 'Noto Serif KR', serif;
@@ -84,7 +83,7 @@
             color: #134074;
         }
 
-        /* ----- GEM-LIKE HERO SECTION ----- */
+        /* ----- HERO SECTION ----- */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -94,8 +93,6 @@
             align-items: center;
             text-align: center;
             padding: 120px 20px 80px 20px;
-            
-            /* 보석 패싯(Facet) 느낌의 다중 그라디언트 및 영롱한 빛 배경 */
             background: 
                 radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
                 radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.7) 0%, transparent 40%),
@@ -104,7 +101,6 @@
             background-blend-mode: overlay, normal, normal, normal;
         }
 
-        /* 보석 단면 연출용 장식 배경 오버레이 */
         .hero::before {
             content: '';
             position: absolute;
@@ -261,23 +257,44 @@
             font-size: 0.9rem;
         }
 
-        /* ----- CONFIDENTIAL (LOCKED) ----- */
+        /* ----- CONFIDENTIAL (BOTTOM PASSWORD AREA) ----- */
+        .confidential-section {
+            border-top: 1px solid var(--border-color);
+            background-color: #fafbfc;
+            max-width: 100%;
+            padding: 100px 20px;
+        }
+
         .lock-container {
+            max-width: 600px;
+            margin: 0 auto;
             text-align: center;
-            padding: 80px 20px;
+            padding: 40px 30px;
             border: 1px dashed var(--border-color);
             background-color: #ffffff;
-            border-radius: 4px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .lock-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
         }
 
         .lock-container input {
             padding: 12px 20px;
             border: 1px solid var(--border-color);
-            font-size: 1rem;
+            font-size: 0.95rem;
             outline: none;
-            width: 250px;
-            margin-right: 10px;
-            border-radius: 2px;
+            width: 260px;
+            border-radius: 4px;
+            transition: border-color 0.3s ease;
+        }
+
+        .lock-container input:focus {
+            border-color: var(--accent-color);
         }
 
         .lock-container button {
@@ -289,26 +306,36 @@
             font-size: 0.9rem;
             letter-spacing: 1px;
             transition: background 0.3s ease;
-            border-radius: 2px;
+            border-radius: 4px;
         }
 
         .lock-container button:hover {
             background-color: #134074;
         }
 
+        /* 숨겨진 기밀 정보 박스 (처음에는 display: none) */
         .secret-content {
             display: none;
+            max-width: 800px;
+            margin: 40px auto 0 auto;
             padding: 40px;
             background-color: #0b132b;
             color: #ffffff;
-            margin-top: 30px;
-            border-radius: 4px;
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.6s ease;
         }
 
         .secret-content h3 {
             color: #64dfdf;
             margin-bottom: 15px;
             font-family: var(--font-title);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ----- FOOTER ----- */
@@ -329,6 +356,8 @@
             .about-content, .grid-3 { grid-template-columns: 1fr; }
             .hero-title { font-size: 2.2rem; }
             .hero-container { padding: 40px 20px; }
+            .lock-input-group { flex-direction: column; align-items: center; }
+            .lock-container input { width: 100%; }
         }
     </style>
 </head>
@@ -336,7 +365,7 @@
 
     <!-- HEADER -->
     <header>
-        <div class="logo">Architectium</div>
+        <div class="logo">아키텍티움</div>
         <nav>
             <ul>
                 <li><a href="#about">About</a></li>
@@ -423,27 +452,31 @@
         </div>
     </section>
 
-    <!-- CONFIDENTIAL SECTION (SECRET/PASSWORD) -->
-    <section id="confidential">
-        <div class="section-title">
+    <!-- CONFIDENTIAL SECTION (맨 아래 위치한 비밀번호 입력 및 정보 해제 구역) -->
+    <div class="confidential-section" id="confidential">
+        <div class="section-title" style="margin-bottom: 30px;">
             <h2>CONFIDENTIAL</h2>
             <p>보안 등급 제한 구역</p>
         </div>
         
-        <div class="lock-container" id="lockBox">
-            <p style="margin-bottom: 20px; color: var(--text-sub);">본 영역은 승인된 인원만 접근할 수 있습니다. 보안 암호를 입력하십시오.</p>
-            <input type="password" id="passInput" placeholder="ENTER PASSWORD">
-            <button onclick="checkPassword()">ACCESS</button>
-            <p id="errorMsg" style="color: red; margin-top: 10px; display: none;">암호가 올바르지 않습니다.</p>
+        <div class="lock-container">
+            <p style="color: var(--text-sub); font-size: 0.95rem;">본 영역은 승인된 인원만 접근할 수 있습니다. 보안 암호를 입력하십시오.</p>
+            <div class="lock-input-group">
+                <input type="password" id="passInput" placeholder="ENTER PASSWORD" onkeydown="if(event.key==='Enter') checkPassword()">
+                <button onclick="checkPassword()">ACCESS</button>
+            </div>
+            <p id="errorMsg" style="color: #e53e3e; margin-top: 12px; font-size: 0.85rem; display: none;">암호가 올바르지 않습니다.</p>
         </div>
 
+        <!-- 비밀번호가 맞으면 이 영역이 드러납니다 -->
         <div class="secret-content" id="secretBox">
             <h3>[ RESTRICTED ACCESS GRANTED ]</h3>
             <p><strong>아키텍티움 기밀 관리 문서 #AC-8092</strong></p>
             <br>
-            <p>기밀 영역이 정상 해제되었습니다. 여기에 보안 설정이나 비하인드 스토리, 비공개 캐릭터 데이터 등을 추가하실 수 있습니다.</p>
+            <p>보안 인증이 완료되어 비밀 정보가 해제되었습니다.</p>
+            <p>이곳에 숨겨두고 싶었던 비공개 설정, 특별 캐릭터 데이터, 비하인드 스토리 등을 자유롭게 적어두시면 됩니다.</p>
         </div>
-    </section>
+    </div>
 
     <!-- FOOTER -->
     <footer>
@@ -454,11 +487,15 @@
     <script>
         function checkPassword() {
             const password = document.getElementById('passInput').value;
-            const correctPassword = "1225"; // 원하시는 비밀번호로 변경 가능합니다!
+            const correctPassword = "1234"; // <--- 원하시는 비밀번호로 설정해 주세요!
 
             if(password === correctPassword) {
-                document.getElementById('lockBox').style.display = 'none';
-                document.getElementById('secretBox').style.display = 'block';
+                const secretBox = document.getElementById('secretBox');
+                document.getElementById('errorMsg').style.display = 'none';
+                secretBox.style.display = 'block';
+                
+                // 비밀번호가 맞았을 때 자연스럽게 숨겨진 박스 위치로 스크롤 이동
+                secretBox.scrollIntoView({ behavior: 'smooth' });
             } else {
                 document.getElementById('errorMsg').style.display = 'block';
             }
